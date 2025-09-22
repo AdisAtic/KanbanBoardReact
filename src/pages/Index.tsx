@@ -20,7 +20,9 @@ const Index = () => {
     deleteBoard,
     createTask,
     updateTask,
-    deleteTask
+    deleteTask,
+    moveTask,
+    reorderTasks
   } = useKanbanData();
 
   const [sidebarVisible, setSidebarVisible] = useState(true);
@@ -106,6 +108,8 @@ const Index = () => {
             board={currentBoard}
             onTaskClick={handleTaskClick}
             onAddColumn={handleAddColumn}
+            onMoveTask={moveTask}
+            onReorderTasks={reorderTasks}
           />
         </div>
 

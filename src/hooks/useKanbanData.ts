@@ -199,6 +199,64 @@ export function useKanbanData() {
     updateBoard(currentBoard.id, { columns: updatedColumns });
   };
 
+  const moveTask = (taskId: string, sourceColumnId: string, targetColumnId: string, targetIndex: number) => {
+    const currentBoard = getCurrentBoard();
+    if (!currentBoard) return;
+
+    // Find the task to move
+    const sourceColumn = currentBoard.columns.find(col => col.id === sourceColumnId);
+    const taskToMove = sourceColumn?.tasks.find(task => task.id === taskId);
+    if (!taskToMove) return;
+
+    // Find target column name for status update
+    const targetColumn = currentBoard.columns.find(col => col.id === targetColumnId);
+    if (!targetColumn) return;
+
+    // Update task status
+    const updatedTask = { ...taskToMove, status: targetColumn.name };
+
+    const updatedColumns = currentBoard.columns.map(column => {
+      if (column.id === sourceColumnId) {
+        // Remove task from source column
+        return {
+          ...column,
+          tasks: column.tasks.filter(task => task.id !== taskId)
+        };
+      } else if (column.id === targetColumnId) {
+        // Add task to target column at specific index
+        const newTasks = [...column.tasks];
+        newTasks.splice(targetIndex, 0, updatedTask);
+        return {
+          ...column,
+          tasks: newTasks
+        };
+      }
+      return column;
+    });
+
+    updateBoard(currentBoard.id, { columns: updatedColumns });
+  };
+
+  const reorderTasks = (columnId: string, sourceIndex: number, targetIndex: number) => {
+    const currentBoard = getCurrentBoard();
+    if (!currentBoard) return;
+
+    const updatedColumns = currentBoard.columns.map(column => {
+      if (column.id === columnId) {
+        const newTasks = [...column.tasks];
+        const [movedTask] = newTasks.splice(sourceIndex, 1);
+        newTasks.splice(targetIndex, 0, movedTask);
+        return {
+          ...column,
+          tasks: newTasks
+        };
+      }
+      return column;
+    });
+
+    updateBoard(currentBoard.id, { columns: updatedColumns });
+  };
+
   return {
     data,
     activeBoard,
@@ -209,6 +267,8 @@ export function useKanbanData() {
     updateBoard,
     createTask,
     updateTask,
-    deleteTask
+    deleteTask,
+    moveTask,
+    reorderTasks
   };
 }

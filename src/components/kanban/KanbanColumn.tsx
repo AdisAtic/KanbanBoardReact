@@ -1,3 +1,5 @@
+import { useDroppable } from '@dnd-kit/core';
+import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { TaskCard } from "./TaskCard";
 
 interface Task {
@@ -25,6 +27,12 @@ interface KanbanColumnProps {
 }
 
 export function KanbanColumn({ column, onTaskClick }: KanbanColumnProps) {
+  const { setNodeRef, isOver } = useDroppable({
+    id: column.id,
+  });
+
+  const taskIds = column.tasks.map(task => task.id);
+
   return (
     <div className="flex flex-col min-w-[280px] max-w-[280px]">
       {/* Column Header */}
@@ -39,19 +47,26 @@ export function KanbanColumn({ column, onTaskClick }: KanbanColumnProps) {
       </div>
 
       {/* Tasks */}
-      <div className="flex flex-col gap-5 min-h-[500px]">
-        {column.tasks.map((task) => (
-          <TaskCard 
-            key={task.id} 
-            task={task} 
-            onClick={onTaskClick}
-          />
-        ))}
+      <div 
+        ref={setNodeRef}
+        className={`flex flex-col gap-5 min-h-[500px] rounded-lg transition-colors ${
+          isOver ? 'bg-muted/50' : ''
+        }`}
+      >
+        <SortableContext items={taskIds} strategy={verticalListSortingStrategy}>
+          {column.tasks.map((task) => (
+            <TaskCard 
+              key={task.id} 
+              task={task} 
+              onClick={onTaskClick}
+            />
+          ))}
+        </SortableContext>
         
         {/* Add New Column placeholder when empty */}
         {column.tasks.length === 0 && (
           <div className="flex-1 border-2 border-dashed border-border rounded-lg flex items-center justify-center">
-            <p className="text-muted-foreground text-sm">No tasks</p>
+            <p className="text-muted-foreground text-sm">Drop tasks here</p>
           </div>
         )}
       </div>
