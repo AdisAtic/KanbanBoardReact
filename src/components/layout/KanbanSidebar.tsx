@@ -107,20 +107,18 @@ export function KanbanSidebar({
         </Sidebar>
       )}
       
-      {/* Mini rail when sidebar is hidden (keeps layout from shifting/overlapping) */}
+      {/* Show Sidebar Button when hidden */}
       {!isVisible && (
-        <div className="h-svh w-14 border-r border-border bg-sidebar flex items-center justify-center">
+        <div className="fixed bottom-8 left-0 z-50">
           <Button
             onClick={onToggleVisibility}
-            variant="ghost"
+            className="rounded-r-full pl-4 pr-6 py-4 bg-primary hover:bg-primary-hover"
             size="sm"
-            aria-label="Show sidebar"
           >
             <Eye className="h-4 w-4" />
           </Button>
         </div>
       )}
-
     </>
   );
 }
