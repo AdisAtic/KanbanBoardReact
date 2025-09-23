@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button-variants";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface DeleteBoardModalProps {
   isOpen: boolean;
@@ -9,6 +10,8 @@ interface DeleteBoardModalProps {
 }
 
 export function DeleteBoardModal({ isOpen, onClose, onConfirm, boardName }: DeleteBoardModalProps) {
+  const { t } = useLanguage();
+  
   const handleConfirm = () => {
     onConfirm();
     onClose();
@@ -18,12 +21,12 @@ export function DeleteBoardModal({ isOpen, onClose, onConfirm, boardName }: Dele
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-lg font-bold text-destructive">Delete this board?</DialogTitle>
+          <DialogTitle className="text-lg font-bold text-destructive">{t('deleteBoardTitle')}</DialogTitle>
         </DialogHeader>
         
         <div className="space-y-6">
           <p className="text-muted-foreground">
-            Are you sure you want to delete the '{boardName}' board? This action will remove all columns and tasks and cannot be reversed.
+            {t('deleteBoardConfirm').replace('{boardName}', boardName)}
           </p>
 
           <div className="flex gap-4">
@@ -33,7 +36,7 @@ export function DeleteBoardModal({ isOpen, onClose, onConfirm, boardName }: Dele
               size="primary-large"
               className="flex-1"
             >
-              Delete
+              {t('delete')}
             </Button>
             <Button 
               onClick={onClose}
@@ -41,7 +44,7 @@ export function DeleteBoardModal({ isOpen, onClose, onConfirm, boardName }: Dele
               size="primary-large"
               className="flex-1"
             >
-              Cancel
+              {t('cancel')}
             </Button>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Task {
   id: string;
@@ -21,6 +22,7 @@ interface TaskCardProps {
 export function TaskCard({ task, onClick }: TaskCardProps) {
   const completedSubtasks = task.subtasks.filter(subtask => subtask.isCompleted).length;
   const totalSubtasks = task.subtasks.length;
+  const { t } = useLanguage();
 
   const {
     attributes,
@@ -53,7 +55,7 @@ export function TaskCard({ task, onClick }: TaskCardProps) {
       
       {totalSubtasks > 0 && (
         <p className="text-sm text-muted-foreground">
-          {completedSubtasks} of {totalSubtasks} subtasks
+          {completedSubtasks} {t('of')} {totalSubtasks} {t('subtasksProgress')}
         </p>
       )}
     </div>

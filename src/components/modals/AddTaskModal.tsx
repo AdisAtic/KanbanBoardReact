@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Column {
   id: string;
@@ -30,6 +31,7 @@ export function AddTaskModal({ isOpen, onClose, onSubmit, columns }: AddTaskModa
   const [subtasks, setSubtasks] = useState(["", ""]);
   const [status, setStatus] = useState(columns[0]?.name || "");
   const [errors, setErrors] = useState<{ title?: string; subtasks?: string }>({});
+  const { t } = useLanguage();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,11 +39,11 @@ export function AddTaskModal({ isOpen, onClose, onSubmit, columns }: AddTaskModa
     const newErrors: { title?: string; subtasks?: string } = {};
     
     if (!title.trim()) {
-      newErrors.title = "Can't be empty";
+      newErrors.title = t('cantBeEmpty');
     }
     
     if (subtasks.some(subtask => subtask.trim() && !subtask.trim())) {
-      newErrors.subtasks = "Can't be empty";
+      newErrors.subtasks = t('cantBeEmpty');
     }
     
     if (Object.keys(newErrors).length > 0) {
@@ -82,20 +84,20 @@ export function AddTaskModal({ isOpen, onClose, onSubmit, columns }: AddTaskModa
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-lg font-bold">Add New Task</DialogTitle>
+          <DialogTitle className="text-lg font-bold">{t('addNewTaskModal')}</DialogTitle>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Title */}
           <div className="space-y-2">
             <Label htmlFor="task-title" className="text-sm font-bold text-muted-foreground">
-              Title
+              {t('title')}
             </Label>
             <Input
               id="task-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Take coffee break"
+              placeholder={t('taskTitlePlaceholder')}
               className={`${errors.title ? 'border-destructive' : ''}`}
             />
             {errors.title && (
@@ -106,13 +108,13 @@ export function AddTaskModal({ isOpen, onClose, onSubmit, columns }: AddTaskModa
           {/* Description */}
           <div className="space-y-2">
             <Label htmlFor="task-description" className="text-sm font-bold text-muted-foreground">
-              Description
+              {t('description')}
             </Label>
             <Textarea
               id="task-description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="e.g. It's always good to take a break. This 15 minute break will recharge the batteries a little."
+              placeholder={t('taskDescriptionPlaceholder')}
               rows={4}
             />
           </div>
@@ -120,7 +122,7 @@ export function AddTaskModal({ isOpen, onClose, onSubmit, columns }: AddTaskModa
           {/* Subtasks */}
           <div className="space-y-2">
             <Label className="text-sm font-bold text-muted-foreground">
-              Subtasks
+              {t('subtasks')}
             </Label>
             <div className="space-y-3">
               {subtasks.map((subtask, index) => (
@@ -128,7 +130,7 @@ export function AddTaskModal({ isOpen, onClose, onSubmit, columns }: AddTaskModa
                   <Input
                     value={subtask}
                     onChange={(e) => updateSubtask(index, e.target.value)}
-                    placeholder="e.g. Make coffee"
+                    placeholder={t('subtaskPlaceholder')}
                   />
                   <Button
                     type="button"
@@ -150,14 +152,14 @@ export function AddTaskModal({ isOpen, onClose, onSubmit, columns }: AddTaskModa
               onClick={addSubtask}
               className="w-full mt-3"
             >
-              + Add New Subtask
+              {t('addNewSubtask')}
             </Button>
           </div>
 
           {/* Status */}
           <div className="space-y-2">
             <Label className="text-sm font-bold text-muted-foreground">
-              Status
+              {t('status')}
             </Label>
             <Select value={status} onValueChange={setStatus}>
               <SelectTrigger>
@@ -180,7 +182,7 @@ export function AddTaskModal({ isOpen, onClose, onSubmit, columns }: AddTaskModa
             size="primary-large"
             className="w-full"
           >
-            Create Task
+            {t('createTask')}
           </Button>
         </form>
       </DialogContent>

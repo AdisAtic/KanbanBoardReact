@@ -1,6 +1,8 @@
 import { Sun, Moon, MoreVertical } from "lucide-react";
 import { Button } from "@/components/ui/button-variants";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { LanguageSelector } from "@/components/ui/language-selector";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "next-themes";
 
 interface KanbanHeaderProps {
@@ -19,16 +21,20 @@ export function KanbanHeader({
   hasColumns 
 }: KanbanHeaderProps) {
   const { theme, setTheme } = useTheme();
+  const { t } = useLanguage();
 
   return (
     <header className="h-16 border-b border-border bg-card px-6 flex items-center justify-between">
       <div className="flex items-center">
         <h1 className="text-xl font-bold text-foreground">
-          {currentBoard?.name || "Select a Board"}
+          {currentBoard?.name || t('selectABoard')}
         </h1>
       </div>
 
       <div className="flex items-center gap-4">
+        {/* Language Selector */}
+        <LanguageSelector />
+        
         {/* Theme Toggle */}
         <div className="flex items-center bg-muted rounded-md p-1">
           <Button
@@ -57,7 +63,7 @@ export function KanbanHeader({
           size="primary-large"
           className="disabled:opacity-25"
         >
-          + Add New Task
+          {t('addNewTask')}
         </Button>
 
         {/* Board Options */}
@@ -69,13 +75,13 @@ export function KanbanHeader({
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={onEditBoard}>
-              Edit Board
+              {t('editBoard')}
             </DropdownMenuItem>
             <DropdownMenuItem 
               onClick={onDeleteBoard}
               className="text-destructive focus:text-destructive"
             >
-              Delete Board
+              {t('deleteBoard')}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

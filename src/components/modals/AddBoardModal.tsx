@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button-variants";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface AddBoardModalProps {
   isOpen: boolean;
@@ -12,8 +13,9 @@ interface AddBoardModalProps {
 }
 
 export function AddBoardModal({ isOpen, onClose, onSubmit }: AddBoardModalProps) {
+  const { t } = useLanguage();
   const [boardName, setBoardName] = useState("");
-  const [columns, setColumns] = useState(["Todo", "Doing"]);
+  const [columns, setColumns] = useState([t('todo'), t('doing')]);
   const [errors, setErrors] = useState<{ name?: string; columns?: string }>({});
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -22,11 +24,11 @@ export function AddBoardModal({ isOpen, onClose, onSubmit }: AddBoardModalProps)
     const newErrors: { name?: string; columns?: string } = {};
     
     if (!boardName.trim()) {
-      newErrors.name = "Can't be empty";
+      newErrors.name = t('cantBeEmpty');
     }
     
     if (columns.some(col => !col.trim())) {
-      newErrors.columns = "Can't be empty";
+      newErrors.columns = t('cantBeEmpty');
     }
     
     if (Object.keys(newErrors).length > 0) {
@@ -36,7 +38,7 @@ export function AddBoardModal({ isOpen, onClose, onSubmit }: AddBoardModalProps)
     
     onSubmit({ name: boardName, columns: columns.filter(col => col.trim()) });
     setBoardName("");
-    setColumns(["Todo", "Doing"]);
+    setColumns([t('todo'), t('doing')]);
     setErrors({});
     onClose();
   };
@@ -59,20 +61,20 @@ export function AddBoardModal({ isOpen, onClose, onSubmit }: AddBoardModalProps)
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-lg font-bold">Add New Board</DialogTitle>
+          <DialogTitle className="text-lg font-bold">{t('addNewBoard')}</DialogTitle>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Board Name */}
           <div className="space-y-2">
             <Label htmlFor="board-name" className="text-sm font-bold text-muted-foreground">
-              Name
+              {t('name')}
             </Label>
             <Input
               id="board-name"
               value={boardName}
               onChange={(e) => setBoardName(e.target.value)}
-              placeholder="e.g. Web Design"
+              placeholder={t('boardNamePlaceholder')}
               className={`${errors.name ? 'border-destructive' : ''}`}
             />
             {errors.name && (
@@ -83,7 +85,7 @@ export function AddBoardModal({ isOpen, onClose, onSubmit }: AddBoardModalProps)
           {/* Columns */}
           <div className="space-y-2">
             <Label className="text-sm font-bold text-muted-foreground">
-              Columns
+              {t('columns')}
             </Label>
             <div className="space-y-3">
               {columns.map((column, index) => (
@@ -91,7 +93,7 @@ export function AddBoardModal({ isOpen, onClose, onSubmit }: AddBoardModalProps)
                   <Input
                     value={column}
                     onChange={(e) => updateColumn(index, e.target.value)}
-                    placeholder="e.g. Todo"
+                    placeholder={t('columnPlaceholder')}
                     className={`flex-1 ${errors.columns ? 'border-destructive' : ''}`}
                   />
                   <Button
@@ -117,7 +119,7 @@ export function AddBoardModal({ isOpen, onClose, onSubmit }: AddBoardModalProps)
               onClick={addColumn}
               className="w-full mt-3"
             >
-              + Add New Column
+              {t('addNewColumn')}
             </Button>
           </div>
 
@@ -128,7 +130,7 @@ export function AddBoardModal({ isOpen, onClose, onSubmit }: AddBoardModalProps)
             size="primary-large"
             className="w-full"
           >
-            Create New Board
+            {t('createNewBoardBtn')}
           </Button>
         </form>
       </DialogContent>

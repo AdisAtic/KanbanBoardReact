@@ -8,9 +8,11 @@ import { AddTaskModal } from "@/components/modals/AddTaskModal";
 import { DeleteBoardModal } from "@/components/modals/DeleteBoardModal";
 import { TaskModal } from "@/components/modals/TaskModal";
 import { useKanbanData, type Task } from "@/hooks/useKanbanData";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
 
 const Index = () => {
+  const { t } = useLanguage();
   const {
     data,
     activeBoard,
@@ -37,13 +39,13 @@ const Index = () => {
 
   const handleCreateBoard = (boardData: { name: string; columns: string[] }) => {
     createBoard(boardData);
-    toast.success("Board created successfully!");
+    toast.success(t('boardCreatedSuccess'));
   };
 
   const handleDeleteBoard = () => {
     if (currentBoard) {
       deleteBoard(currentBoard.id);
-      toast.success("Board deleted successfully!");
+      toast.success(t('boardDeletedSuccess'));
     }
   };
 
@@ -54,7 +56,7 @@ const Index = () => {
     status: string;
   }) => {
     createTask(taskData);
-    toast.success("Task created successfully!");
+    toast.success(t('taskCreatedSuccess'));
   };
 
   const handleTaskClick = (task: Task) => {
@@ -69,18 +71,18 @@ const Index = () => {
   const handleEditTask = (task: Task) => {
     // For now, just show success message
     // In a full implementation, this would open an edit task modal
-    toast.info("Edit task functionality coming soon!");
+    toast.info(t('editTaskComingSoon'));
   };
 
   const handleDeleteTask = (taskId: string) => {
     deleteTask(taskId);
-    toast.success("Task deleted successfully!");
+    toast.success(t('taskDeletedSuccess'));
   };
 
   const handleAddColumn = () => {
     // For now, just show info message
     // In a full implementation, this would open the edit board modal
-    toast.info("Add column functionality coming soon! Use 'Edit Board' for now.");
+    toast.info(t('addColumnComingSoon'));
   };
 
   return (
@@ -99,7 +101,7 @@ const Index = () => {
           <KanbanHeader
             currentBoard={currentBoard}
             onAddTask={() => setShowAddTaskModal(true)}
-            onEditBoard={() => toast.info("Edit board functionality coming soon!")}
+            onEditBoard={() => toast.info(t('editBoardComingSoon'))}
             onDeleteBoard={() => setShowDeleteBoardModal(true)}
             hasColumns={hasColumns}
           />

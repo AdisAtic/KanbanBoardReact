@@ -3,6 +3,7 @@ import { arrayMove } from '@dnd-kit/sortable';
 import { useState } from 'react';
 import { KanbanColumn } from "./KanbanColumn";
 import { TaskCard } from "./TaskCard";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Task {
   id: string;
@@ -39,6 +40,7 @@ interface KanbanBoardProps {
 
 export function KanbanBoard({ board, onTaskClick, onAddColumn, onMoveTask, onReorderTasks }: KanbanBoardProps) {
   const [activeTask, setActiveTask] = useState<Task | null>(null);
+  const { t } = useLanguage();
 
   const handleDragStart = (event: DragStartEvent) => {
     const { active } = event;
@@ -110,10 +112,10 @@ export function KanbanBoard({ board, onTaskClick, onAddColumn, onMoveTask, onReo
       <div className="flex-1 flex items-center justify-center bg-background">
         <div className="text-center">
           <h2 className="text-lg font-bold text-muted-foreground mb-2">
-            No board selected
+            {t('noBoardSelected')}
           </h2>
           <p className="text-muted-foreground">
-            Create a new board to get started
+            {t('createNewBoardToStart')}
           </p>
         </div>
       </div>
@@ -125,13 +127,13 @@ export function KanbanBoard({ board, onTaskClick, onAddColumn, onMoveTask, onReo
       <div className="flex-1 flex items-center justify-center bg-background">
         <div className="text-center">
           <h2 className="text-lg font-bold text-muted-foreground mb-4">
-            This board is empty. Create a new column to get started.
+            {t('boardEmpty')}
           </h2>
           <button
             onClick={onAddColumn}
             className="text-primary hover:text-primary-hover font-bold"
           >
-            + Add New Column
+            {t('addNewColumnBtn')}
           </button>
         </div>
       </div>
@@ -160,7 +162,7 @@ export function KanbanBoard({ board, onTaskClick, onAddColumn, onMoveTask, onReo
               onClick={onAddColumn}
               className="flex-1 bg-gradient-to-b from-muted/50 to-muted/25 border-2 border-dashed border-border rounded-lg flex items-center justify-center text-muted-foreground hover:text-primary transition-colors min-h-[500px] mt-12"
             >
-              <span className="text-2xl font-bold">+ New Column</span>
+              <span className="text-2xl font-bold">{t('newColumn')}</span>
             </button>
           </div>
         </div>

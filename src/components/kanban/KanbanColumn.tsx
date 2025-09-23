@@ -1,6 +1,7 @@
 import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { TaskCard } from "./TaskCard";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Task {
   id: string;
@@ -30,6 +31,7 @@ export function KanbanColumn({ column, onTaskClick }: KanbanColumnProps) {
   const { setNodeRef, isOver } = useDroppable({
     id: column.id,
   });
+  const { t } = useLanguage();
 
   const taskIds = column.tasks.map(task => task.id);
 
@@ -66,7 +68,7 @@ export function KanbanColumn({ column, onTaskClick }: KanbanColumnProps) {
         {/* Add New Column placeholder when empty */}
         {column.tasks.length === 0 && (
           <div className="flex-1 border-2 border-dashed border-border rounded-lg flex items-center justify-center">
-            <p className="text-muted-foreground text-sm">Drop tasks here</p>
+            <p className="text-muted-foreground text-sm">{t('dropTasksHere')}</p>
           </div>
         )}
       </div>

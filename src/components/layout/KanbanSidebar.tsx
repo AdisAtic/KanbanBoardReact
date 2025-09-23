@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Plus, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button-variants";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
+import { useLanguage } from "@/contexts/LanguageContext";
 import KanbanLogo from "@/assets/kanban-logo.svg";
 
 interface Board {
@@ -26,6 +27,8 @@ export function KanbanSidebar({
   isVisible,
   onToggleVisibility 
 }: KanbanSidebarProps) {
+  const { t } = useLanguage();
+  
   return (
     <>
       {isVisible && (
@@ -38,14 +41,14 @@ export function KanbanSidebar({
             {/* Logo and Title */}
             <div className="flex items-center gap-4 mb-8">
               <img src={KanbanLogo} alt="Kanban" className="w-6 h-6" />
-              <h1 className="text-2xl font-bold text-sidebar-foreground">kanban</h1>
+              <h1 className="text-2xl font-bold text-sidebar-foreground">{t('kanban')}</h1>
             </div>
 
             {/* Boards Section */}
             <SidebarGroup>
               <div className="mb-5">
                 <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                  ALL BOARDS ({boards.length})
+                  {t('allBoards')} ({boards.length})
                 </p>
               </div>
               
@@ -83,7 +86,7 @@ export function KanbanSidebar({
                         <svg width="16" height="16" className="mr-3">
                           <rect width="16" height="16" rx="2" fill="currentColor" opacity="0.75"/>
                         </svg>
-                        + Create New Board
+                        {t('createNewBoard')}
                       </button>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -100,7 +103,7 @@ export function KanbanSidebar({
                 className="w-full justify-start text-muted-foreground hover:bg-sidebar-accent"
               >
                 <EyeOff className="mr-3 h-4 w-4" />
-                Hide Sidebar
+                {t('hideSidebar')}
               </Button>
             </div>
           </SidebarContent>

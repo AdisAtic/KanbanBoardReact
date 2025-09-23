@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button-variants";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Task {
   id: string;
@@ -42,6 +43,8 @@ export function TaskModal({
   onEditTask,
   onDeleteTask
 }: TaskModalProps) {
+  const { t } = useLanguage();
+  
   if (!task) return null;
   
   const completedSubtasks = task.subtasks.filter(subtask => subtask.isCompleted).length;
@@ -83,13 +86,13 @@ export function TaskModal({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={handleEdit}>
-                Edit Task
+                {t('editTask')}
               </DropdownMenuItem>
               <DropdownMenuItem 
                 onClick={handleDelete}
                 className="text-destructive focus:text-destructive"
               >
-                Delete Task
+                {t('deleteTask')}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -107,7 +110,7 @@ export function TaskModal({
           {totalSubtasks > 0 && (
             <div className="space-y-4">
               <h3 className="text-sm font-bold text-muted-foreground">
-                Subtasks ({completedSubtasks} of {totalSubtasks})
+                {t('subtasksCount')} ({completedSubtasks} {t('of')} {totalSubtasks})
               </h3>
               
               <div className="space-y-2">
@@ -140,7 +143,7 @@ export function TaskModal({
           {/* Status */}
           <div className="space-y-2">
             <label className="text-sm font-bold text-muted-foreground">
-              Current Status
+              {t('currentStatus')}
             </label>
             <Select value={task.status} onValueChange={handleStatusChange}>
               <SelectTrigger>
