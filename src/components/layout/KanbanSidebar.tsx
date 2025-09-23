@@ -29,7 +29,11 @@ export function KanbanSidebar({
   return (
     <>
       {isVisible && (
-        <Sidebar className="w-[240px] border-r border-border bg-sidebar flex-shrink-0">
+        <Sidebar
+          collapsible="none"
+          className="border-r border-border bg-sidebar flex-shrink-0"
+          style={{ ["--sidebar-width" as any]: "240px" }}
+        >
           <SidebarContent className="p-6">
             {/* Logo and Title */}
             <div className="flex items-center gap-4 mb-8">
